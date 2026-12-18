@@ -1,5 +1,13 @@
 # Universal AutoTyper
 
+## Download for Windows 11
+
+Download [UniversalAutoTyper.exe](https://github.com/Venkateshvenki123/Universaltyper/raw/refs/heads/main/downloads/UniversalAutoTyper.exe), save it to your laptop and open it. No Python installation is required.
+
+The executable is unsigned. Windows may display a SmartScreen warning. Verify the source and follow your organization's security policy before running it.
+
+SHA-256: `CC2979F621E018832FA66ACE23A7FB22390A6C229B692BDB1BAA6EFABF747D35`
+
 A Windows 11 desktop application for entering saved sequences through Windows SendInput. No clipboard is used for delivery.
 
 ## Install
