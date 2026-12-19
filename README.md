@@ -1,12 +1,14 @@
 # Universal AutoTyper
 
+Choose **Settings → Appearance → Light** or **Dark** to change the app's colors immediately. Your choice is saved on the computer.
+
 ## Download for Windows 11
 
 Download [UniversalAutoTyper.exe](https://github.com/Venkateshvenki123/Universaltyper/raw/refs/heads/main/downloads/UniversalAutoTyper.exe), save it to your laptop and open it. No Python installation is required.
 
 The executable is unsigned. Windows may display a SmartScreen warning. Verify the source and follow your organization's security policy before running it.
 
-SHA-256: `CC2979F621E018832FA66ACE23A7FB22390A6C229B692BDB1BAA6EFABF747D35`
+SHA-256: `E2544C80818DFF2219492C7EC10C518A54D79DB883C7F3C352DF166DBAD9A12B`
 
 A Windows 11 desktop application for entering saved sequences through Windows SendInput. No clipboard is used for delivery.
 

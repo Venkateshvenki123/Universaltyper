@@ -10,6 +10,7 @@ from pathlib import Path
 import engine
 import panel_reader
 from storage import Store
+from themes import apply_theme
 
 class Events(QObject):
     status = Signal(str, str)
@@ -75,18 +76,7 @@ class Window(QMainWindow):
         self.nav.setCurrentRow(0)
         self.refresh_templates()
         self.refresh_targets()
-        self.setStyleSheet('''
-        QWidget { font-family: "Segoe UI"; font-size: 10pt; }
-        QMainWindow, QDialog { background: #f5f6f8; color: #20232b; }
-        QLabel#brand { font-size: 20pt; font-weight: 650; color: #175b9e; padding: 12px; }
-        QLabel#heading { font-size: 22pt; font-weight: 600; color: #20232b; padding: 5px; }
-        QPushButton { background: white; color: #20232b; border: 1px solid #c8cdd5; border-radius: 6px; padding: 8px 13px; }
-        QPushButton:hover { background: #e5effb; }
-        QPushButton#primary { background: #1769b0; color: white; border: none; }
-        QListWidget, QTableWidget, QTextEdit, QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { background: white; color: #20232b; border: 1px solid #c8cdd5; border-radius: 5px; padding: 5px; }
-        QListWidget::item { padding: 9px; }
-        QListWidget::item:selected { background: #dceafb; color: #164f87; }
-        ''')
+        apply_theme(self.store.setting('theme', 'Light'))
         self.shortcut = QShortcut(QKeySequence('Ctrl+Return'), self)
         self.shortcut.activated.connect(self.start)
         self.timer = QTimer(self)
@@ -243,6 +233,11 @@ class Window(QMainWindow):
     def build_settings(self):
         l = self.page('Settings')
         form = QFormLayout()
+        self.theme = QComboBox()
+        self.theme.addItems(['Light', 'Dark'])
+        self.theme.setCurrentText(self.store.setting('theme', 'Light'))
+        self.theme.currentTextChanged.connect(self.change_theme)
+        form.addRow('Appearance', self.theme)
         self.speed = QSpinBox()
         self.speed.setRange(1, 200)
         self.speed.setValue(self.store.setting('speed', 25))
@@ -264,6 +259,10 @@ class Window(QMainWindow):
         self.button('Save settings', self.save_settings, l, True)
         l.addWidget(QLabel('Start shortcut within this app: Ctrl+Enter. Navigation keys and line breaks can submit forms. Configure them deliberately.'))
         l.addStretch()
+
+    def change_theme(self, mode):
+        apply_theme(mode)
+        self.store.set_setting('theme', mode)
 
     def build_history(self):
         l = self.page('Automation history')
