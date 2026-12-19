@@ -106,6 +106,7 @@ class Window(QMainWindow):
         self.target = QComboBox()
         l.addWidget(self.target)
         self.button('Refresh windows', self.refresh_targets, l)
+        self.button('Pick window on screen', self.pick_window, l)
         self.status = QLabel('Ready')
         self.status.setWordWrap(True)
         l.addWidget(self.status)
@@ -280,6 +281,32 @@ class Window(QMainWindow):
         self.target.clear()
         for _, title, pid in self.targets:
             self.target.addItem(f'{title}  (PID {pid})')
+
+    def pick_window(self):
+        if self.active:
+            return
+        if QMessageBox.information(self, 'Pick target window',
+                'AutoTyper will minimize. Within 5 seconds, move the pointer over the MPF window and leave it there.',
+                QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel) != QMessageBox.StandardButton.Ok:
+            return
+        self.showMinimized()
+        QTimer.singleShot(5000, self.finish_pick_window)
+
+    def finish_pick_window(self):
+        try:
+            target = engine.window_at_pointer()
+        except RuntimeError as exc:
+            self.showNormal()
+            QMessageBox.warning(self, 'Window selection failed', str(exc))
+            return
+        self.showNormal()
+        self.targets = [t for t in self.targets if t[0] != target[0]]
+        self.targets.insert(0, target)
+        self.target.clear()
+        for _, title, pid in self.targets:
+            self.target.addItem(f'{title}  (PID {pid})')
+        self.target.setCurrentIndex(0)
+        self.status.setText('Window selected. Confirm the destination before starting.')
 
     def refresh_fields(self):
         self.table.setRowCount(len(self.fields))

@@ -34,6 +34,29 @@ if user:
     user.SendInput.argtypes = [W.UINT, C.POINTER(Input), C.c_int]
     user.SendInput.restype = W.UINT
     user.GetAsyncKeyState.argtypes = [C.c_int]
+    user.WindowFromPoint.argtypes = [W.POINT]
+    user.WindowFromPoint.restype = W.HWND
+    user.GetAncestor.argtypes = [W.HWND, W.UINT]
+    user.GetAncestor.restype = W.HWND
+
+def window_at_pointer():
+    if not user:
+        raise RuntimeError('Window selection requires Windows.')
+    point = W.POINT()
+    if not user.GetCursorPos(C.byref(point)):
+        raise RuntimeError('Could not read the pointer position.')
+    hwnd = user.WindowFromPoint(point)
+    hwnd = user.GetAncestor(hwnd, 2) if hwnd else None  # GA_ROOT
+    if not hwnd:
+        raise RuntimeError('No window was found under the pointer.')
+    pid = W.DWORD()
+    user.GetWindowThreadProcessId(hwnd, C.byref(pid))
+    if not pid.value or pid.value == os.getpid():
+        raise RuntimeError('Point at the target software, outside AutoTyper.')
+    n = user.GetWindowTextLengthW(hwnd)
+    buf = C.create_unicode_buffer(max(n + 1, 2))
+    user.GetWindowTextW(hwnd, buf, len(buf))
+    return int(hwnd), buf.value or 'Selected window', pid.value
 
 def windows():
     if not user:

@@ -2,13 +2,15 @@
 
 Choose **Settings → Appearance → Light** or **Dark** to change the app's colors immediately. Your choice is saved on the computer.
 
+If MPF is missing from the destination list, open MPF and choose **Dashboard → Pick window on screen**. Move the pointer over MPF within five seconds and leave it there. AutoTyper selects the top-level window under the pointer. Confirm it before starting. Windows may still restrict input across privilege levels or secure desktops.
+
 ## Download for Windows 11
 
 Download [UniversalAutoTyper.exe](https://github.com/Venkateshvenki123/Universaltyper/raw/refs/heads/main/downloads/UniversalAutoTyper.exe), save it to your laptop and open it. No Python installation is required.
 
 The executable is unsigned. Windows may display a SmartScreen warning. Verify the source and follow your organization's security policy before running it.
 
-SHA-256: `E2544C80818DFF2219492C7EC10C518A54D79DB883C7F3C352DF166DBAD9A12B`
+SHA-256: `82DB0A940652ED23AA8743880407A9194E53F1A0963C11BE815820ECF449BE27`
 
 A Windows 11 desktop application for entering saved sequences through Windows SendInput. No clipboard is used for delivery.
 
