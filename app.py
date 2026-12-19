@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import engine
 import panel_reader
+import screen_ocr
 from storage import Store
 from themes import apply_theme
 
@@ -122,8 +123,44 @@ class Window(QMainWindow):
         l.addWidget(self.summary)
         self.button('Edit sequence', lambda: self.nav.setCurrentRow(1), l)
         self.button('Read left panel', self.read_panel, l)
+        self.button('Read screen region (OCR)', self.read_screen, l)
         self.button('Enter panel text manually', lambda: self.review_panel(''), l)
         l.addStretch()
+
+    def read_screen(self):
+        if self.active:
+            return
+        if QMessageBox.information(self, 'Read visible panel',
+                'Select only the information panel. Keep passwords, tokens and unrelated information outside the selection. '
+                'Text recognition runs locally on Windows.',
+                QMessageBox.StandardButton.Ok | QMessageBox.StandardButton.Cancel) != QMessageBox.StandardButton.Ok:
+            return
+        self.showMinimized()
+        QTimer.singleShot(700, self.select_region)
+
+    def select_region(self):
+        from PySide6.QtGui import QCursor
+        screen = QApplication.screenAt(QCursor.pos()) or QApplication.primaryScreen()
+        picker = screen_ocr.RegionPicker(screen)
+        if picker.exec() != QDialog.DialogCode.Accepted:
+            self.showNormal()
+            return
+        region = picker.region
+        QTimer.singleShot(350, lambda: self.finish_region(screen, region))
+
+    def finish_region(self, screen, region):
+        try:
+            png = screen_ocr.capture_region(screen, region)
+            text = screen_ocr.recognize(png)
+        except Exception as exc:
+            self.showNormal()
+            QMessageBox.warning(self, 'OCR failed', str(exc))
+            return
+        self.showNormal()
+        if not text:
+            QMessageBox.information(self, 'No text detected', 'Select a clearer, smaller region and try again.')
+            return
+        self.review_panel(text)
 
     def read_panel(self):
         if QMessageBox.information(self, 'Read left panel',

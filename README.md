@@ -2,6 +2,12 @@
 
 Choose **Settings → Appearance → Light** or **Dark** to change the app's colors immediately. Your choice is saved on the computer.
 
+## Read a visible MPF panel with OCR
+
+Open MPF, then choose **Dashboard → Read screen region (OCR)**. After confirming, drag a rectangle around only the left information panel and release the mouse. Review the recognized text and parsed values before creating the sequence. You can edit the source and click **Parse source text** again.
+
+OCR runs locally using Windows' installed OCR languages. Keep passwords, tokens and unrelated information outside the selection. Only visible text inside the selected region can be read. Scroll and repeat for additional sections. Review spelling, dates and field order before typing. Windows accessibility reading remains available as **Read left panel**.
+
 If MPF is missing from the destination list, open MPF and choose **Dashboard → Pick window on screen**. Move the pointer over MPF within five seconds and leave it there. AutoTyper selects the top-level window under the pointer. Confirm it before starting. Windows may still restrict input across privilege levels or secure desktops.
 
 ## Download for Windows 11
@@ -10,7 +16,7 @@ Download [UniversalAutoTyper.exe](https://github.com/Venkateshvenki123/Universal
 
 The executable is unsigned. Windows may display a SmartScreen warning. Verify the source and follow your organization's security policy before running it.
 
-SHA-256: `82DB0A940652ED23AA8743880407A9194E53F1A0963C11BE815820ECF449BE27`
+SHA-256: `1DED554AB379A7A646A5C405BD4228EBCBABFABEBA8C2355B26925EB78278E1C`
 
 A Windows 11 desktop application for entering saved sequences through Windows SendInput. No clipboard is used for delivery.
 
